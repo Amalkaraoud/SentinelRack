@@ -2,105 +2,87 @@
 
 <img src="assets/banner.svg" alt="SentinelRack" width="100%">
 
-**The night watchman of the telecom technical room.**
-Temperature · gas/smoke · intrusion · Wi-Fi — monitored continuously, with light, sound and e-mail alerts.
+**Le gardien de nuit de la salle technique télécom.**
+Température · gaz et fumée · intrusion · Wi-Fi : surveillés en continu, avec alertes lumineuse, sonore et par e-mail.
 
 ![MicroPython](https://img.shields.io/badge/MicroPython-1.21-2b5b84?style=for-the-badge&logo=micropython&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-simulated%20on%20Wokwi-e7352c?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-27%20passing-34d399?style=for-the-badge)
-![Course](https://img.shields.io/badge/MPI1-FSS%20Sfax%202026--27-8b7bff?style=for-the-badge)
+![ESP32](https://img.shields.io/badge/ESP32-simulé%20sur%20Wokwi-e7352c?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-27%20réussis-34d399?style=for-the-badge)
 
-### [ &nbsp;LAUNCH THE SIMULATION ON WOKWI](https://wokwi.com/projects/480883995310326785) &nbsp;·&nbsp; [ INTERACTIVE SITE](https://amalkaraoud.github.io/SentinelRack/) &nbsp;·&nbsp; [ DELIVERABLES](#-deliverables)
+### [LANCER LA SIMULATION (Wokwi)](https://wokwi.com/projects/480883995310326785)
+
+### [Full Report (PDF)](Full_Report/Rapport_surveillance_local_technique.pdf) &nbsp;·&nbsp; [Présentation finale (PowerPoint)](Presentation/SentinelRack_Soutenance.pptx)
 
 </div>
 
+## Documents
 
-##  Interactive presentation site
-**Live site: https://amalkaraoud.github.io/SentinelRack/** (GitHub Pages).
-Animated step-by-step walkthrough, animated architecture diagram, interactive alert simulator (intrusion, smoke,
-overheating, Wi-Fi loss — it replays the rules of `monitor.py` in JavaScript), annotated Wokwi screenshot,
-slide viewer, course traceability table and jury Q&A.
-Offline: clone the repository and double-click [`index.html`](index.html) (keep `assets/` and `livrables/` next to it).
-GitHub shows `index.html` as source code; the Pages address above is what renders it.
+| Document | Accès |
+|---|---|
+| **Full Report** : contexte, objectifs, architecture, fonctionnement, traçabilité, tests, limites | [PDF](Full_Report/Rapport_surveillance_local_technique.pdf) · [Word](Full_Report/Rapport_surveillance_local_technique.docx) |
+| **Présentation finale** : 13 diapositives animées, vidéo de démonstration intégrée (2 min 57), notes avec références au code | [PowerPoint (.pptx)](Presentation/SentinelRack_Soutenance.pptx) |
 
-##  How it works
+Sur GitHub, ouvrir un `.pptx` ou un `.docx` le télécharge : utiliser le bouton « Download raw file » ou le PDF du rapport pour le lire dans le navigateur. La vidéo est jouée dans PowerPoint, en mode diaporama, à la diapositive 9 (son du buzzer reconstitué d'après le firmware).
+
+## Le projet en bref
+
+SentinelRack surveille un local technique avec un ESP32 (MicroPython) : un DHT22 (température, humidité), un MQ-2 (gaz et fumée) et un capteur PIR (mouvement). Il classe l'état en trois niveaux, l'affiche (écran OLED, trois LED, buzzer) et envoie une alerte par e-mail, avec un repli local si l'envoi échoue. La logique de décision (`firmware/monitor.py`) ne touche pas au matériel : elle est testée sur PC.
+
 ```mermaid
 flowchart LR
-  A[DHT22<br/>temp · humidity] --> E
-  B[MQ-2<br/>gas · smoke] --> E
-  C[PIR<br/>motion] --> E
-  E{{ESP32 · MicroPython<br/>monitor.py decides}} --> O[OLED 7 lines]
-  E --> L[LED green · yellow · red]
+  A[DHT22<br/>température · humidité] --> E
+  B[MQ-2<br/>gaz · fumée] --> E
+  C[PIR<br/>mouvement] --> E
+  E{{ESP32 · MicroPython<br/>monitor.py décide}} --> O[OLED 7 lignes]
+  E --> L[LED verte · jaune · rouge]
   E --> Z[Buzzer]
-  E -- Wi-Fi --> M[SMTP e-mail]
-  E -. fallback .-> F[OLED + serial console]
+  E -- Wi-Fi --> M[E-mail SMTP]
+  E -. repli .-> F[OLED + console série]
 ```
 
-| Level | Trigger examples | Output |
+| Niveau | Exemples de déclencheurs | Sortie |
 |---|---|---|
-| 🟢 NORMAL | all values in range | green LED |
-| 🟡 WARNING | T ≥ 28 °C · gas > 1500 · humidity out of 20–60 % · motion · Wi-Fi/gateway lost | yellow LED, short beep |
-| 🔴 CRITICAL | T ≥ 35 °C · gas > 2000 · humidity > 80 % | red LED, fast beeps, e-mail |
+| NORMAL | toutes les valeurs dans la plage | LED verte |
+| ATTENTION | T ≥ 28 °C · gaz > 1500 · humidité hors 20–60 % · mouvement · Wi-Fi ou passerelle perdus | LED jaune, bip bref toutes les 5 s |
+| CRITIQUE | T ≥ 35 °C · gaz > 2000 · humidité > 80 % | LED rouge, bips rapides, e-mail |
 
-##  Simulation screenshots
-<table>
-<tr><td width="58%"><img src="assets/wokwi_run_real.jpg" alt="Real Wokwi run"></td>
-<td>Real run in Wokwi: code editor on the left, circuit top-right (OLED, ESP32, LEDs), serial console bottom-right showing state changes and causes.</td></tr>
-</table>
+## Lancer le projet
 
-| Normal | Gas critical | Wi-Fi lost | 36 °C + intrusion |
+1. **Simulation en ligne (le plus simple)** : ouvrir <https://wokwi.com/projects/480883995310326785> et cliquer sur Play. Le curseur du DHT22 règle la température ; le capteur PIR a un bouton « Simulate motion ».
+2. **Recréer le projet dans Wokwi** : nouveau projet ESP32 MicroPython, remplacer `diagram.json`, ajouter les fichiers de `wokwi/`, puis lancer. Commandes de la console série : `n` simule une coupure réseau, `m` teste l'e-mail, `s` affiche l'état, `g` le diagnostic réseau.
+3. **Tests sur PC** : `python3 -m pytest -q tests` (27 tests, réussis sur ce code).
+4. **E-mail (facultatif)** : copier `firmware/mail_config_example.py` en `mail_config.py` et renseigner ses propres paramètres SMTP (Gmail demande un mot de passe d'application). Ce fichier est ignoré par Git : ne jamais le publier. Sans lui, les alertes restent sur l'écran et la console.
+
+## Captures
+
+| Normal | Gaz critique | Wi-Fi perdu | 36 °C + intrusion |
 |---|---|---|---|
 | <img src="assets/oled_normal.png" width="200"> | <img src="assets/oled_gaz.png" width="200"> | <img src="assets/oled_wifi.png" width="200"> | <img src="assets/oled_temp.png" width="200"> |
 
-*OLED views are rebuilt from the real display function; the first image above is a genuine simulator capture.*
+<img src="assets/wokwi_run_real.jpg" alt="Exécution réelle dans Wokwi" width="70%">
 
-##  Deliverables
-| # | Deliverable | Files |
-|---|---|---|
-| 1 | Slides (16, with speaker notes) | [PowerPoint](livrables/1_Presentation_PowerPoint/Presentation_surveillance_local_technique.pptx) · [PDF](livrables/1_Presentation_PowerPoint/Presentation_surveillance_local_technique.pdf) |
-| 2 | Full report | [Word](livrables/2_Rapport/Rapport_surveillance_local_technique.docx) · [PDF](livrables/2_Rapport/Rapport_surveillance_local_technique.pdf) |
-| 3 | Detailed oral script (15 min) | [Word](livrables/3_Script_oral/Script_oral_surveillance_local_technique.docx) · [PDF](livrables/3_Script_oral/Script_oral_surveillance_local_technique.pdf) |
-| 4 | Jury questions & answers | [Word](livrables/4_Questions_jury_et_reponses/Questions_jury_et_reponses.docx) · [PDF](livrables/4_Questions_jury_et_reponses/Questions_jury_et_reponses.pdf) |
-| 5 | Wokwi project (diagram + code) | [`wokwi/`](wokwi/) |
+Les vues OLED sont reconstruites avec la vraie fonction d'affichage ; la dernière image est une capture réelle du simulateur.
 
-Index in French: [`LIVRABLES.md`](LIVRABLES.md). Course traceability: [`docs/TRACABILITE.md`](docs/TRACABILITE.md).
+## Fonctions
 
-##  Features
-- **Sensors:** DHT22 (temperature, humidity), MQ-2 (gas/smoke, critical threshold 2000), PIR (motion/intrusion).
-- **Decision layer:** NORMAL / WARNING / CRITICAL with the list of active causes
-  (`TEMP`, `HUM`, `GAS`, `PIR`, `WIFI`, `GW`, `DHT`); MQ-2 warm-up handling.
-- **Outputs:** SSD1306 OLED over I2C (measurements, state, network, IP, time), green/yellow/red LEDs, buzzer.
-- **Network:** Wi-Fi connection, NTP time, gateway check by TCP connection (ICMP ping is not available),
-  automatic reconnection, Wi-Fi loss shown on the OLED.
-- **Alerts:** SMTP e-mail (rate-limited per cause); fallback to OLED + serial console if sending fails.
-- **Testable design:** all decisions live in `monitor.py` (no hardware access): 27 pytest tests on a PC,
-  same code on the ESP32.
+- **Capteurs :** DHT22, MQ-2 (seuil critique 2000, préchauffage de 10 s ignoré), PIR.
+- **Décision :** NORMAL / ATTENTION / CRITIQUE avec la liste des causes actives (`TEMP`, `HUM`, `GAZ`, `PIR`, `WIFI`, `GW`, `DHT`).
+- **Sorties :** écran OLED SSD1306 en I2C, LED verte, jaune et rouge, buzzer.
+- **Réseau :** Wi-Fi, heure NTP, test de la passerelle par connexion TCP (le ping n'est pas disponible), e-mail SMTP avec limitation (une alerte par cause, puis au plus une toutes les 120 s) et repli local.
 
-##  Repository layout
-| Path | Content |
+## Organisation du dépôt
+
+| Dossier | Contenu |
 |---|---|
-| `firmware/` | MicroPython code: `main`, `monitor`, `net`, `notify`, `umail`, `ssd1306`, `config` |
-| `wokwi/` | `diagram.json` and a flat copy of the firmware for the simulator |
-| `tests/` | pytest suite and a local fake SMTP server |
-| `docs/` | course/lab traceability matrix, test results |
-| `tools/` | figure and scenario generators |
+| `firmware/` | code MicroPython : `main`, `monitor`, `net`, `notify`, `umail`, `ssd1306`, `config` |
+| `wokwi/` | `diagram.json`, `wokwi.toml` et une copie à plat du firmware pour le simulateur |
+| `tests/` | tests pytest et faux serveur SMTP local |
+| `docs/` | matrice de traçabilité cours / TP, résultats des tests et des scénarios |
+| `tools/` | générateurs de figures, de scénarios et du rapport |
+| `Full_Report/` | le rapport complet (PDF et Word) |
+| `Presentation/` | la présentation finale (PowerPoint) |
 
-##  Run it
-```
-python3 -m pytest -q tests          # 27 tests on a PC
-```
-In Wokwi: new MicroPython/ESP32 project, replace `diagram.json`, add the files from `wokwi/`, start.
-Serial console commands: `n` simulate a network outage, `m` test e-mail, `s` status, `g` network diagnostics.
+## Vérifié et non vérifié
 
-##  E-mail setup
-Copy `firmware/mail_config_example.py` to `mail_config.py` and fill in your own SMTP settings
-(Gmail requires an app password). This file is git-ignored: never commit it.
-Without it, alerts stay on the OLED and in the serial console.
-
-##  Verified vs. not verified
-- Verified in Wokwi: boot, Wi-Fi (IP 10.10.0.2, gateway 10.0.0.1), NTP time, gateway reachable on TCP port 53,
-  Gmail SMTP ports reachable over TCP, local fallback.
-- Not verified in Wokwi: authenticated e-mail delivery; PIR, out-of-range DHT22 and simulated-outage scenarios
-  (covered by the PC tests). The simulated MQ-2 reads about 1900-2100 with noise whatever its ppm setting,
-  so the state flickers around the 2000 threshold.
-
+- **Vérifié dans Wokwi :** démarrage, Wi-Fi (IP 10.10.0.2, passerelle 10.0.0.1), heure NTP, passerelle joignable sur le port TCP 53, repli local de l'e-mail. À 22,5 °C, l'écran ne liste que la cause GAZ ; à 80 °C, la ligne des causes devient « !TEMP,GAZ » avec la LED rouge ; « Simulate motion » affiche PIR:OUI et ajoute la cause PIR.
+- **Non vérifié :** l'envoi d'un e-mail authentifié, le comportement sur matériel réel. Le MQ-2 simulé oscille entre 1800 et 2400 quelle que soit son réglage en ppm : l'état alterne donc ATTENTION et CRITIQUE autour du seuil 2000, même à froid.
