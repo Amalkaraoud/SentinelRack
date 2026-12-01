@@ -68,7 +68,7 @@ def hero():
     p = onring(320, 140, 150); place("s_sky.png", p[0], p[1], 150)
     p = onring(470, 215, 285); place("s_gold.png", p[0], p[1], 150)
     place("s_pearl.png", cx + 20, cy - 10, 430)
-    im.save("./hero_3d.png")
+    im.save("hero_3d.png")
 
 hero()
 print("ok")
