@@ -65,7 +65,7 @@ def build(explode=1.0, name="arch_3d.png"):
         else:
             chip(d, p, 40, 50, 150, 60, 22, col); chip(d, p, 60, 140, 110, 50, 22, col)
     im = im.resize((W // S, H // S), Image.LANCZOS)
-    im.save("/home/claude/work/" + name)
+    im.save("./" + name)
 
 build()
 print("ok")
