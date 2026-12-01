@@ -15,6 +15,13 @@ Temperature · gas/smoke · intrusion · Wi-Fi — monitored continuously, with 
 </div>
 
 
+##  Soutenance (cybersécurité)
+Pour le jury : présentation PowerPoint, vidéo de démonstration (MP4) et instructions de lancement sont réunies dans
+[`soutenance/`](soutenance/README.md).
+- [Présentation PowerPoint](soutenance/presentation/SentinelRack_Soutenance.pptx)
+- [Vidéo de démonstration (2 min 03)](soutenance/video/SentinelRack_demo.mp4)
+- [Lancer le projet et résultats observés](soutenance/README.md#lancer-le-projet)
+
 ##  Interactive presentation site
 **Live site: https://amalkaraoud.github.io/SentinelRack/** (GitHub Pages).
 Animated step-by-step walkthrough, animated architecture diagram, interactive alert simulator (intrusion, smoke,
