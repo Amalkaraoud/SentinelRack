@@ -1,6 +1,6 @@
 # SentinelRack
 
-ESP32 monitoring prototype for telecom equipment rooms, with local alerts, SMTP fallback and host-side tests.
+ESP32 monitoring prototype for telecom equipment rooms, with local alerts, SMTP notification and host-side tests.
 
 ## Portfolio overview
 
