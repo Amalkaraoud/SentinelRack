@@ -1,3 +1,17 @@
+# SentinelRack
+
+ESP32 monitoring prototype for telecom equipment rooms, with local alerts, SMTP fallback and host-side tests.
+
+## Portfolio overview
+
+**Problem.** A telecom equipment room needs local alerting when environmental conditions or motion require attention.
+
+**Implementation.** An ESP32 reads temperature, gas and movement sensors. A separate MicroPython decision module drives local indicators and email alerts, with local fallback when email fails.
+
+**Evidence and scope.** The repository includes Wokwi simulation and host tests for decision logic and network/email behavior. Field performance and sensor calibration require physical validation.
+
+---
+
 <div align="center">
 
 <img src="assets/banner.svg" alt="SentinelRack" width="100%">
