@@ -1,10 +1,25 @@
-<p align="center">
-  <img src="assets/logo-fss.png" alt="Logo de la Faculté des Sciences de Sfax" width="140">
-</p>
+<div align="center">
+
+<p><img src="assets/logo-fss.png" alt="Logo de la Faculté des Sciences de Sfax" width="96"></p>
 
 # SentinelRack
 
 ESP32 monitoring prototype for telecom equipment rooms, with local alerts, SMTP notification and host-side tests.
+
+<img src="assets/banner.svg" alt="SentinelRack" width="100%">
+
+**Le gardien de nuit de la salle technique télécom.**
+Température · gaz et fumée · intrusion · Wi-Fi : surveillés en continu, avec alertes lumineuse, sonore et par e-mail.
+
+![MicroPython](https://img.shields.io/badge/MicroPython-1.21-334155?logo=micropython&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-simulé%20sur%20Wokwi-334155)
+![Tests](https://img.shields.io/badge/tests-27%20réussis-334155)
+
+**[LANCER LA SIMULATION (Wokwi)](https://wokwi.com/projects/480883995310326785)**
+
+**[Full Report (PDF)](Full_Report/Rapport_surveillance_local_technique.pdf) &nbsp;·&nbsp; [Présentation finale (PowerPoint)](Presentation/SentinelRack_Soutenance.pptx)**
+
+</div>
 
 ## Portfolio overview
 
@@ -15,23 +30,6 @@ ESP32 monitoring prototype for telecom equipment rooms, with local alerts, SMTP 
 **Evidence and scope.** The repository includes Wokwi simulation and host tests for decision logic and network/email behavior. Field performance and sensor calibration require physical validation.
 
 ---
-
-<div align="center">
-
-<img src="assets/banner.svg" alt="SentinelRack" width="100%">
-
-**Le gardien de nuit de la salle technique télécom.**
-Température · gaz et fumée · intrusion · Wi-Fi : surveillés en continu, avec alertes lumineuse, sonore et par e-mail.
-
-![MicroPython](https://img.shields.io/badge/MicroPython-1.21-2b5b84?style=for-the-badge&logo=micropython&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-simulé%20sur%20Wokwi-e7352c?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-27%20réussis-34d399?style=for-the-badge)
-
-### [LANCER LA SIMULATION (Wokwi)](https://wokwi.com/projects/480883995310326785)
-
-### [Full Report (PDF)](Full_Report/Rapport_surveillance_local_technique.pdf) &nbsp;·&nbsp; [Présentation finale (PowerPoint)](Presentation/SentinelRack_Soutenance.pptx)
-
-</div>
 
 ## Documents
 
@@ -77,7 +75,9 @@ flowchart LR
 |---|---|---|---|
 | <img src="assets/oled_normal.png" width="200"> | <img src="assets/oled_gaz.png" width="200"> | <img src="assets/oled_wifi.png" width="200"> | <img src="assets/oled_temp.png" width="200"> |
 
-<img src="assets/wokwi_run_real.jpg" alt="Exécution réelle dans Wokwi" width="70%">
+<p align="center">
+  <img src="assets/wokwi_run_real.jpg" alt="Exécution réelle dans Wokwi" width="70%">
+</p>
 
 Les vues OLED sont reconstruites avec la vraie fonction d'affichage ; la dernière image est une capture réelle du simulateur.
 
