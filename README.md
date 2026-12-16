@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo-fss.png" alt="Logo de la Faculté des Sciences de Sfax" width="140">
+</p>
+
 # SentinelRack
 
 ESP32 monitoring prototype for telecom equipment rooms, with local alerts, SMTP notification and host-side tests.
