@@ -104,3 +104,8 @@ Les vues OLED sont reconstruites avec la vraie fonction d'affichage ; la derniè
 
 - **Vérifié dans Wokwi :** démarrage, Wi-Fi (IP 10.10.0.2, passerelle 10.0.0.1), heure NTP, passerelle joignable sur le port TCP 53, repli local de l'e-mail. À 22,5 °C, l'écran ne liste que la cause GAZ ; à 80 °C, la ligne des causes devient « !TEMP,GAZ » avec la LED rouge ; « Simulate motion » affiche PIR:OUI et ajoute la cause PIR.
 - **Non vérifié :** l'envoi d'un e-mail authentifié, le comportement sur matériel réel. Le MQ-2 simulé oscille entre 1800 et 2400 quelle que soit son réglage en ppm : l'état alterne donc ATTENTION et CRITIQUE autour du seuil 2000, même à froid.
+
+## Licence
+
+Copyright 2026 Amal Karaoud. SentinelRack est distribué sous [licence Apache 2.0](LICENSE).
+Voir [NOTICE](NOTICE) pour les mentions relatives aux éléments tiers.
